@@ -1,0 +1,21 @@
+[package]
+name = "lossywav-rs"
+version = "0.1.0"
+edition = "2024"
+description = "State-of-the-art Rust successor to lossyWAV: psychoacoustic adaptive bit-depth reduction and noise shaping for lossless audio codecs"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "lossywav_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "lossywav-rs"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = false

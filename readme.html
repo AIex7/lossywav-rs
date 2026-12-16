@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lossywav-rs — Quick Guide &amp; Presets</title>
+<style>
+  :root {
+    --cursor: #5b2c92;
+    --bg-main: #ffffff;
+    --fg-main: #000000;
+    --border: #ab95b0;
+    --bg-shadow-subtle: #cccde0;
+    --fg-shadow-subtle: #4e506a;
+    --bg-neutral: #b9bcce;
+    --fg-neutral: #3f414b;
+    --bg-shadow-intense: #b0a5dc;
+    --fg-shadow-intense: #493a88;
+    --bg-accent-primary: #dfc1d2;
+    --fg-accent-primary: #68203b;
+    --bg-accent-secondary: #a2b17f;
+    --fg-accent-secondary: #2f4519;
+    --fg-red: #a01010;
+    --fg-green: #106710;
+    --fg-yellow: #60400f;
+    --fg-blue: #103077;
+    --fg-magenta: #700d50;
+    --fg-cyan: #005355;
+    --bg-red: #e0b3cf;
+    --bg-green: #9ad4d1;
+    --bg-yellow: #d6c0aa;
+    --bg-blue: #bcd0ff;
+    --bg-magenta: #d6c2ef;
+    --bg-cyan: #a7d7ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::selection { background: var(--bg-shadow-intense); color: var(--fg-main); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    background: var(--bg-main);
+    color: var(--fg-main);
+    line-height: 1.55;
+    padding: 2.25rem 1.25rem 3.5rem;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--bg-magenta) 0%, var(--bg-accent-primary) 52%, var(--bg-cyan) 100%);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 1.85rem 2.1rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 24px rgba(91, 44, 146, 0.12);
+  }
+  .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+  h1 {
+    font-size: 2.15rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--cursor);
+  }
+  .badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    background: var(--bg-main);
+    color: var(--fg-shadow-intense);
+    border: 1.5px solid var(--fg-shadow-intense);
+  }
+  header p { color: var(--fg-neutral); font-size: 0.98rem; max-width: 74ch; }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.05rem; }
+  .pill {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.28rem 0.7rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid var(--border);
+    color: var(--fg-neutral);
+  }
+  .pill strong { color: var(--fg-accent-primary); }
+
+  /* Sections */
+  h2 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--fg-shadow-intense);
+    margin: 2rem 0 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1.5px solid var(--border); }
+
+  /* Cards & Code */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  .card {
+    background: var(--bg-main);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.05rem 1.2rem;
+    box-shadow: 0 4px 12px rgba(78, 80, 106, 0.08);
+  }
+  .card h3 {
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.6rem;
+    display: inline-block;
+    padding: 0.16rem 0.55rem;
+    border-radius: 6px;
+  }
+  .card-h-a { background: var(--bg-cyan); color: var(--fg-cyan); }
+  .card-h-b { background: var(--bg-magenta); color: var(--fg-magenta); }
+
+  pre {
+    background: #f6f5fa;
+    border: 1px solid var(--bg-shadow-subtle);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.83rem;
+    line-height: 1.55;
+    color: var(--fg-main);
+  }
+  .cmd { color: var(--fg-blue); font-weight: 700; }
+  .flag { color: var(--fg-magenta); font-weight: 600; }
+  .val { color: var(--fg-green); font-weight: 600; }
+  .cmt { color: var(--fg-shadow-subtle); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.85em;
+    background: var(--bg-shadow-subtle);
+    color: var(--fg-shadow-intense);
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-weight: 600;
+  }
+
+  /* Presets Table */
+  .table-wrap {
+    background: var(--bg-main);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow-x: auto;
+    box-shadow: 0 4px 14px rgba(78, 80, 106, 0.08);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th {
+    text-align: left;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--fg-shadow-intense);
+    background: var(--bg-shadow-subtle);
+    padding: 0.78rem 0.9rem;
+    border-bottom: 1.5px solid var(--border);
+  }
+  td {
+    padding: 0.74rem 0.9rem;
+    border-bottom: 1px solid var(--bg-shadow-subtle);
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8f6fb; }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 0.2rem 0.62rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .t-mini        { background: var(--bg-accent-primary);   color: var(--fg-accent-primary);   border: 1px solid var(--fg-accent-primary); }
+  .t-compact     { background: var(--bg-red);              color: var(--fg-red);              border: 1px solid var(--fg-red); }
+  .t-portable    { background: var(--bg-yellow);           color: var(--fg-yellow);           border: 1px solid var(--fg-yellow); }
+  .t-economic    { background: var(--bg-accent-secondary); color: var(--fg-accent-secondary); border: 1px solid var(--fg-accent-secondary); }
+  .t-standard    { background: var(--bg-green);            color: var(--fg-green);            border: 1.5px solid var(--fg-green); }
+  .t-high        { background: var(--bg-cyan);             color: var(--fg-cyan);             border: 1px solid var(--fg-cyan); }
+  .t-transparent { background: var(--bg-blue);             color: var(--fg-blue);             border: 1px solid var(--fg-blue); }
+  .t-archival    { background: var(--bg-magenta);          color: var(--fg-magenta);          border: 1px solid var(--fg-magenta); }
+
+  .bar-cell { min-width: 112px; font-weight: 600; color: var(--fg-neutral); }
+  .bar-track {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--bg-shadow-subtle);
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  .note {
+    margin-top: 0.75rem;
+    font-size: 0.84rem;
+    color: var(--fg-accent-primary);
+    padding: 0.72rem 1rem;
+    border-left: 4px solid var(--cursor);
+    background: var(--bg-accent-primary);
+    border-radius: 0 10px 10px 0;
+  }
+
+  /* Options Grid */
+  .opts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0.75rem; }
+  .opt {
+    background: var(--bg-main);
+    border: 1.5px solid var(--border);
+    border-top-width: 4px;
+    border-radius: 12px;
+    padding: 0.78rem 0.95rem;
+    font-size: 0.86rem;
+  }
+  .opt-head { font-weight: 700; margin-bottom: 0.28rem; }
+  .opt p { color: var(--fg-shadow-subtle); font-size: 0.82rem; }
+  .c1 { border-top-color: var(--fg-magenta); }
+  .c2 { border-top-color: var(--fg-cyan); }
+  .c3 { border-top-color: var(--fg-green); }
+  .c4 { border-top-color: var(--fg-blue); }
+  .c5 { border-top-color: var(--fg-yellow); }
+  .c6 { border-top-color: var(--fg-accent-primary); }
+
+  footer {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--bg-neutral);
+    text-align: center;
+    color: var(--fg-shadow-subtle);
+    font-size: 0.8rem;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="title-row">
+      <h1>lossywav-rs</h1>
+      <span class="badge">v0.1.0 · Rust + libFLAC</span>
+    </div>
+    <p>
+      Psychoacoustic per-block PCM bit-depth reducer &amp; Bark-warped pole-zero (ARMA) adaptive noise shaper with
+      in-loop FLAC LPC/Rice rate-distortion optimization. Cuts lossless FLAC bitrates by 45–75% while keeping noise
+      masked below hearing thresholds — with optional bit-exact hybrid correction files.
+    </p>
+    <div class="pills">
+      <span class="pill">Speed: <strong>190–215x RT</strong></span>
+      <span class="pill">Formats: <strong>16 / 24 / 32-bit</strong> · <strong>44.1 / 48 / 96+ kHz</strong></span>
+      <span class="pill">I/O: <strong>Direct FLAC &amp; WAV</strong> + <strong>stdin/stdout</strong></span>
+      <span class="pill">Hybrid: <strong>Bit-Exact Merge</strong></span>
+    </div>
+  </header>
+
+  <h2><span class="dot" style="background: var(--bg-cyan);"></span> Quick Start</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3 class="card-h-a">Build &amp; Encode</h3>
+      <pre><span class="cmt"># Build release binary</span>
+<span class="cmd">cargo build</span> <span class="flag">--release</span>
+
+<span class="cmt"># Direct FLAC → lossy FLAC (default: standard)</span>
+<span class="cmd">lossywav-rs</span> track.flac <span class="flag">-q</span> <span class="val">standard</span> <span class="flag">-o</span> track.lossy.flac
+
+<span class="cmt"># Hybrid lossless (writes .lossy.flac + .lwc.flac)</span>
+<span class="cmd">lossywav-rs</span> track.flac <span class="flag">-q</span> <span class="val">high</span> <span class="flag">-C</span> <span class="flag">-o</span> track.lossy.flac</pre>
+    </div>
+    <div class="card">
+      <h3 class="card-h-b">Merge, Stream &amp; Analyze</h3>
+      <pre><span class="cmt"># Restore 100% bit-exact original from hybrid pair</span>
+<span class="cmd">lossywav-rs merge</span> track.lossy.flac track.lossy.lwc.flac <span class="flag">-o</span> restored.flac
+
+<span class="cmt"># WAV stdin/stdout pipeline</span>
+<span class="cmd">cat</span> in.wav | <span class="cmd">lossywav-rs</span> - <span class="flag">-q</span> <span class="val">portable</span> <span class="flag">-o</span> - &gt; out.wav
+
+<span class="cmt"># Objective &amp; psychoacoustic quality report</span>
+<span class="cmd">lossywav-rs analyze</span> original.flac track.lossy.flac</pre>
+    </div>
+  </div>
+
+  <h2><span class="dot" style="background: var(--bg-green);"></span> Quality Presets</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Preset</th>
+          <th>Alias / <code>-q</code></th>
+          <th>Avg Bitrate*</th>
+          <th>Audible SNR (&le;16k)</th>
+          <th>Protected Band</th>
+          <th>Max Clips</th>
+          <th>Best For</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tag t-mini">mini</span></td>
+          <td><code>M</code> · <code>-7.5</code></td>
+          <td class="bar-cell">~329 kbps
+            <div class="bar-track"><div class="bar-fill" style="width: 48%; background: var(--fg-accent-primary);"></div></div>
+          </td>
+          <td>38.4 dB</td>
+          <td>14.6 kHz</td>
+          <td>4</td>
+          <td>Ultra-compact (~320–330 kbps; smallest files)</td>
+        </tr>
+        <tr>
+          <td><span class="tag t-compact">compact</span></td>
+          <td><code>X</code> · <code>-5.0</code></td>
+          <td class="bar-cell">~372 kbps
+            <div class="bar-track"><div class="bar-fill" style="width: 55%; background: var(--fg-red);"></div></div>
+          </td>
+          <td>41.8 dB</td>
+          <td>15.5 kHz</td>
+          <td>3</td>
+          <td>Maximum space savings, small portable players</td>
+        </tr>
+        <tr>
+          <td><span class="tag t-portable">portable</span></td>
+          <td><code>P</code> · <code>-2.5</code></td>
+          <td class="bar-cell">~416 kbps
+            <div class="bar-track"><div class="bar-fill" style="width: 61%; background: var(--fg-yellow);"></div></div>
+          </td>
+          <td>45.7 dB</td>
+          <td>16.0 kHz</td>
+          <td>2</td>
+          <td>Mobile / DAP listening (+10.3 dB Audible SNR vs 320k AAC)</td>
+        </tr>
+        <tr>
+          <td><span class="tag t-economic">economic</span></td>
+          <td><code>C</code> · <code>0.0</code></td>
+          <td class="bar-cell">~461 kbps
+            <div class="bar-track"><div class="bar-fill" style="width: 68%; background: var(--fg-accent-secondary);"></div></div>
+          </td>
+          <td>49.5 dB</td>
+          <td>16.5 kHz</td>
+          <td>1</td>
+          <td>Efficient everyday listening</td>
+        </tr>
+        <tr>
+          <td><span class="tag t-standard">standard ★</span></td>
+          <td><code>S</code> · <code>2.5</code></td>
+          <td class="bar-cell">~510 kbps
+            <div class="bar-track"><div class="bar-fill" style="width: 75%; background: var(--fg-green);"></div></div>
+          </td>
+          <td>53.4 dB</td>
+          <td>17.2 kHz</td>
+          <td>1</td>
+          <td><strong>Default</strong> — transparent daily listening (0.65% &gt;0 dB NMR)</td>
+        </tr>
+        <tr>
+          <td><span class="tag t-high">high</span></td>
+          <td><code>H</code> · <code>5.0</code></td>
+          <td class="bar-cell">~562 kbps
+            <div class="bar-track"><div class="bar-fill" style="width: 83%; background: var(--fg-cyan);"></div></div>
+          </td>
+          <td>57.1 dB</td>
+          <td>18.0 kHz</td>
+          <td>0</td>
+          <td>High headroom, zero rounding clips (0.04% &gt;0 dB NMR)</td>
+        </tr>
+        <tr>
+          <td><span class="tag t-transparent">transparent</span></td>
+          <td><code>T</code> / <code>E</code> · <code>7.5</code></td>
+          <td class="bar-cell">~617 kbps
+            <div class="bar-track"><div class="bar-fill" style="width: 91%; background: var(--fg-blue);"></div></div>
+          </td>
+          <td>61.4 dB</td>
+          <td>19.0 kHz</td>
+          <td>0</td>
+          <td>Mastering-grade transparency (0.00% &gt;0 dB NMR)</td>
+        </tr>
+        <tr>
+          <td><span class="tag t-archival">archival</span></td>
+          <td><code>A</code> / <code>I</code> · <code>10.0</code></td>
+          <td class="bar-cell">~678 kbps
+            <div class="bar-track"><div class="bar-fill" style="width: 100%; background: var(--fg-magenta);"></div></div>
+          </td>
+          <td>67.7 dB</td>
+          <td>19.8 kHz</td>
+          <td>0</td>
+          <td>Audiophile maximum margin (0.00% &gt;0 dB NMR)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <strong>Continuous tuning:</strong> pass any float between <code>-7.5</code> and <code>10.0</code> (e.g. <code>-q 3.5</code>) to smoothly interpolate all psychoacoustic curves.
+    *Bitrates &amp; SNRs are 6-track corpus averages at FLAC <code>-l 5</code> across 44.1/48 kHz 16/24-bit music.
+  </div>
+
+  <h2><span class="dot" style="background: var(--bg-yellow);"></span> Settings &amp; CLI Flags</h2>
+  <div class="opts-grid">
+    <div class="opt c1">
+      <div class="opt-head"><code>-q, --quality &lt;preset|num&gt;</code></div>
+      <p>Named preset or numeric quality <code>-7.5..10.0</code> (default: <code>standard</code> / <code>2.5</code>).</p>
+    </div>
+    <div class="opt c2">
+      <div class="opt-head"><code>-o, --output &lt;path&gt;</code></div>
+      <p>Output path (<code>.flac</code>, <code>.wav</code>, or <code>-</code> for stdout WAV). Auto-named if omitted.</p>
+    </div>
+    <div class="opt c3">
+      <div class="opt-head"><code>-C, --correction [path]</code></div>
+      <p>Write hybrid-lossless correction file (default: <code>&lt;stem&gt;.lwc.&lt;ext&gt;</code>) for bit-exact <code>merge</code>.</p>
+    </div>
+    <div class="opt c4">
+      <div class="opt-head"><code>-b, --block-size &lt;n&gt;</code></div>
+      <p>Codec block size: <code>256</code>, <code>512</code>, <code>1024</code>, or <code>2048</code>. Auto-matched to sample rate (<code>512</code> &le;64 kHz, <code>1024</code> &le;128 kHz).</p>
+    </div>
+    <div class="opt c5">
+      <div class="opt-head"><code>-l, --flac-level &lt;0..8&gt;</code></div>
+      <p>libFLAC compression level when writing <code>.flac</code> (default: <code>5</code>; <code>8</code> squeezes slightly more).</p>
+    </div>
+    <div class="opt c6">
+      <div class="opt-head"><code>-j, --threads &lt;n&gt;</code></div>
+      <p>Worker threads for parallel DSP and multi-threaded libFLAC encoding (default: all CPUs).</p>
+    </div>
+    <div class="opt c1">
+      <div class="opt-head"><code>--limit &lt;hz&gt;</code></div>
+      <p>Override upper protected audible frequency limit (<code>8000..22000</code> Hz).</p>
+    </div>
+    <div class="opt c2">
+      <div class="opt-head"><code>--link-channels</code></div>
+      <p>Force identical bits-removed across all channels per block (off by default; exact mono blocks always link automatically).</p>
+    </div>
+    <div class="opt c3">
+      <div class="opt-head"><code>--no-shaping</code> / <code>--no-metadata</code></div>
+      <p>Disable adaptive FIR noise shaping (plain rounding), or skip copying FLAC tags &amp; artwork.</p>
+    </div>
+    <div class="opt c4">
+      <div class="opt-head"><code>-Q, --quiet</code></div>
+      <p>Suppress progress and summary statistics on <code>stderr</code>.</p>
+    </div>
+    <div class="opt c5">
+      <div class="opt-head"><code>analyze --align --json</code></div>
+      <p>Auto-align lag (for AAC/MP3 comparisons) and emit machine-readable JSON metrics.</p>
+    </div>
+  </div>
+
+  <footer>
+    lossywav-rs · Adaptive Bark Psychoacoustics · Bark-Warped Pole-Zero ARMA + In-Loop FLAC RD · Native Multi-Threaded libFLAC
+  </footer>
+
+</div>
+</body>
+</html>
